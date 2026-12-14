@@ -20,3 +20,8 @@ pos-taqueria/
     ├── requirements.txt
     └── main.py           # CRUD de productos + 10 consultas SQL clave
 ```
+## Cómo ejecutar el proyecto
+1. Clonar el repositorio:
+   ```bash
+   git clone [https://github.com/candidoglz/pos-taqueria-hornitos.git](https://github.com/candidoglz/pos-taqueria-hornitos.git)
+   cd pos-taqueria-hornitos
