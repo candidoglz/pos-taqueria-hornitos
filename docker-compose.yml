@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:15
+    container_name: taqueria_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: taqueria_pos
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: ./api
+    container_name: taqueria_api
+    restart: always
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: taqueria_pos
+      DB_USER: admin
+      DB_PASS: password123
+
+volumes:
+  pgdata:
